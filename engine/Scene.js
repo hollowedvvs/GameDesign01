@@ -1,4 +1,3 @@
-
 class Scene {
     //gameobjects currently inside the scene
     gameObjects = []
@@ -66,6 +65,12 @@ class Scene {
             for (let j = i + 1; j < collidable.length; j++) {
                 const one = collidable[i]
                 const two = collidable[j]
+
+                //Conitnue if they are not in my collision layers list
+                if (Engine.collisionLayers.length > 0 && !Engine.collisionLayers.some(pair =>
+                    (pair[0] == one.layer && pair[1] == two.layer) ||
+                    (pair[0] == two.layer && pair[1] == one.layer)))
+                    continue
                 if (!one.getComponent(RigidBody) && !two.getComponent(RigidBody))
                     continue
 
@@ -116,13 +121,13 @@ class Scene {
 
         Engine.letterBoxingWidth = 0
         Engine.letterBoxingHeight = 0
-        if(Engine.aspectRatio){
-            const currentAspectRatio = Engine.canvas.width/Engine.canvas.height
-            if(Engine.aspectRatio > currentAspectRatio){
-                const maxHeight = Engine.canvas.width/Engine.aspectRatio
+        if (Engine.aspectRatio) {
+            const currentAspectRatio = Engine.canvas.width / Engine.canvas.height
+            if (Engine.aspectRatio > currentAspectRatio) {
+                const maxHeight = Engine.canvas.width / Engine.aspectRatio
                 Engine.letterBoxingHeight = Engine.canvas.height - maxHeight
             }
-            else{
+            else {
                 const maxWidth = Engine.aspectRatio * Engine.canvas.height
                 Engine.letterBoxingWidth = Engine.canvas.width - maxWidth
             }
@@ -154,8 +159,8 @@ class Scene {
         ctx.fillRect(0, 0, Engine.canvas.width, Engine.letterBoxingHeight / 2)
         ctx.fillRect(0, Engine.canvas.height - Engine.letterBoxingHeight / 2, Engine.canvas.width, Engine.letterBoxingHeight / 2)
 
+        ctx.fillRect(0, 0, Engine.letterBoxingWidth / 2, Engine.canvas.height)
         ctx.fillRect(Engine.canvas.width - Engine.letterBoxingWidth / 2, 0, Engine.letterBoxingWidth / 2, Engine.canvas.height)
-        ctx.fillRect(Engine.canvas.width - Engine.letterBoxingWidth / 2, 0, Engine.letterBoxingWidth / 2, Engine.canvas)
         //clipping
         //ui layer isnt affected by the camera
         for (const gameObject of this.gameObjects.filter(go => go.layer == "UI")) {

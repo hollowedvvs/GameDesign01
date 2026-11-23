@@ -1,16 +1,17 @@
 class Polygon extends Component {
-    /** @type {String} */
     //polygon fill color
     fillStyle = "magenta"
 
-    /** @type {Vector2[]} */
     //points making up the polygon
     points = []
 
-    /** @param {CanvasRenderingContext2D} ctx */
+    alpha = 1
+
     draw(ctx) {
         //engine already handles canvas size and clearing
         ctx.save()
+
+        ctx.globalAlpha = this.alpha
 
         //moves through each corner of the polygon
         ctx.beginPath()

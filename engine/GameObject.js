@@ -1,28 +1,20 @@
-
 class GameObject {
     //components attached to this gameobject
-    /** @type {Component[]} */
     components = []
 
     //marks the gameobject to be removed by the scene
-    /** @type {Boolean} */
     markForDestroy = false
 
-    /** @type {String} */
     name
 
     tags = []
     layer = "default"
 
     //transform is always the first component
-    /** @returns {Transform} */
     get transform() {
-        return /** @type {Transform} */ (this.components[0])
+        return (this.components[0])
     }
 
-    /**
-     * @param {String} name
-     */
     constructor(name, tags = [], layer = "default") {
         this.addComponent(new Transform())
         this.name = name
@@ -31,10 +23,6 @@ class GameObject {
     }
 
     //adds a component and applies any given settings to it
-    /**
-     * @param {Component} component
-     * @param {Object} parameters
-     */
     addComponent(component, parameters) {
         Object.assign(component, parameters)
         this.components.push(component)
@@ -60,21 +48,58 @@ class GameObject {
     //updates every component that has an update
     update() {
         for (const component of this.components) {
-            // @ts-expect-error
             component.update?.()
         }
     }
 
     //draws the object using its world transform
-    /**
-     * @param {CanvasRenderingContext2D} ctx
-     */
     draw(ctx) {
         ctx.save()
+
+        if (this.transform instanceof RectTransform) {
+            if (!this.transform.useLetterBoxing) {
+                const width = Engine.canvas.width
+                const height = Engine.canvas.height
+
+                const upperLeft = new Vector2(
+                    width * this.transform.anchorMin.x + this.transform.offsetUpperLeft.x,
+                    height * this.transform.anchorMin.y + this.transform.offsetUpperLeft.y)
+                const lowerRight = new Vector2(
+                    width * this.transform.anchorMax.x + this.transform.offsetLowerRight.x,
+                    height * this.transform.anchorMax.y + this.transform.offsetLowerRight.y)
+
+                this.transform.position = new Vector2(
+                    (upperLeft.x + lowerRight.x) / 2,
+                    (upperLeft.y + lowerRight.y) / 2)
+
+                this.transform.scale = new Vector2(
+                    (lowerRight.x - upperLeft.x) / 2,
+                    (lowerRight.y - upperLeft.y) / 2)
+            }
+            else {
+                const width = Engine.canvas.width - Engine.letterBoxingWidth
+                const height = Engine.canvas.height - Engine.letterBoxingHeight
+
+                const upperLeft = new Vector2(
+                    width * this.transform.anchorMin.x + this.transform.offsetUpperLeft.x,
+                    height * this.transform.anchorMin.y + this.transform.offsetUpperLeft.y)
+                const lowerRight = new Vector2(
+                    width * this.transform.anchorMax.x + this.transform.offsetLowerRight.x,
+                    height * this.transform.anchorMax.y + this.transform.offsetLowerRight.y)
+
+                this.transform.position = new Vector2(
+                    Engine.letterBoxingWidth / 2 + (upperLeft.x + lowerRight.x) / 2,
+                    Engine.letterBoxingHeight / 2 + (upperLeft.y + lowerRight.y) / 2)
+
+                this.transform.scale = new Vector2(
+                    (lowerRight.x - upperLeft.x) / 2,
+                    (lowerRight.y - upperLeft.y) / 2)
+            }
+        }
+
         ctx.setTransform(ctx.getTransform().multiply(this.transform.getWorldMatrix()))
 
         for (const component of this.components) {
-            // @ts-expect-error
             component.draw?.(ctx)
         }
 
@@ -88,7 +113,7 @@ class GameObject {
 
     //gets the first component matching a class
     getComponent(type) {
-        return /** @type {T|undefined} */ (this.components.find(c => c instanceof type))
+        return (this.components.find(c => c instanceof type))
     }
 
     //finds the first gameobject with a matching name

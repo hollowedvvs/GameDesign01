@@ -1,11 +1,9 @@
 
 class TextLabel extends Component {
     //text color
-    /** @type {string} */
     fillStyle = "black"
 
     //text being displayed
-    /** @type {string} */
     text = "[BLANK]"
 
     //game text size and font
@@ -16,7 +14,6 @@ class TextLabel extends Component {
     textBaseline = "middle"
 
     //draws the text at the gameobjects position
-    /** @param {CanvasRenderingContext2D} ctx */
     draw(ctx) {
         //engine already handles canvas size and clearing
         ctx.save()
