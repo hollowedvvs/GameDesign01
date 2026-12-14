@@ -1,6 +1,6 @@
 class PlayerPowerController extends Component {
     facing = 1
-    currentPower = "pea"
+    currentPower = "none"
 
     //pea power
     timeSinceLastPea = 0
@@ -34,7 +34,7 @@ class PlayerPowerController extends Component {
         let movement = this.gameObject.getComponent(UpdateComponent)
         if (movement) this.facing = movement.facing
 
-        this.updatePowerSwitch()
+       // this.updatePowerSwitch()
 
         if (this.currentPower == "pea") this.updatePea()
         else if (this.currentPower == "fire") this.updateFire()

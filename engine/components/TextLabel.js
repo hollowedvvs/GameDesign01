@@ -7,7 +7,7 @@ class TextLabel extends Component {
     text = "[BLANK]"
 
     //game text size and font
-    font = "20px Arial"
+    font = "20px PressStart"
 
     //text alignment settings
     textAlign = "left"

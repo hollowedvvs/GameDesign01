@@ -108,12 +108,20 @@ class UpdateComponent extends Component {
             this.transform.position.y = 0
             momentum.velocityY = 0
         }
+        //restart level if player falls below the map
+        if (this.transform.position.y > 700) {
+            Globals.points = 0
+            //remember current level before loading death screen
+DeathScene.restartLevel = SceneManager.currentScene.constructor
+SceneManager.loadScene(DeathScene)
+            return
+        }
 
         //camera follows player horizontally
         Camera.main.transform.position.x = this.transform.position.x
 
         //camera follows upward but stops moving down at ground
-        let cameraGroundY = 270
+        let cameraGroundY = 390
         Camera.main.transform.position.y = Math.min(this.transform.position.y, cameraGroundY)
     }
 }

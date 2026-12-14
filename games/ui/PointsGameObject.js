@@ -1,18 +1,20 @@
-class PointsGameObject extends GameObject {
+//used the anchor system
+class PointsGameObject extends RectGameObject {
     constructor() {
         super("PointsGameObject", ["Points"], "UI")
 
-        this.addComponent(new TextLabel(), { text: "0 points" })
+        this.addComponent(new TextLabel(), {
+            text: "0 points",
+            font: "40px PressStart"
+        })
+
         this.addComponent(new PointsController())
-    }
 
-    draw(ctx) {
-        let scale = (Engine.canvas.width - Engine.letterBoxingWidth) / Engine.cameraWidthInWorldSpace
-
-        this.transform.position.x = Engine.letterBoxingWidth / 2 + 20 * scale
-        this.transform.position.y = Engine.letterBoxingHeight / 2 + 30 * scale
-        this.transform.scale = new Vector2(scale, scale)
-
-        super.draw(ctx)
+        this.transform.useLetterBoxing = true
+        this.transform.anchorMin = new Vector2(0, 0)
+        this.transform.anchorMax = new Vector2(0, 0)
+        this.transform.offsetUpperLeft = new Vector2(19, 29)
+        this.transform.offsetLowerRight = new Vector2(21, 31)
+        TransformHelpers.scaleUI(this.transform)
     }
 }

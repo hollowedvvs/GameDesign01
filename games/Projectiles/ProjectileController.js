@@ -1,5 +1,5 @@
 class ProjectileController extends Component {
-    direction = new Vector2(0,0)
+    direction = new Vector2(0, 0)
     speed = 7
     damage = 1
     targetTag = null
@@ -14,6 +14,7 @@ class ProjectileController extends Component {
 
         if (this.checkMaxDistance()) return
         if (this.destroyOffscreen && this.checkScreenBounds()) return
+        if (this.checkGround()) return
         if (this.targetTag) this.checkTargets()
     }
 
@@ -47,6 +48,20 @@ class ProjectileController extends Component {
 
         return false
     }
+    //destroy projectile when it hits terrain
+    checkGround() {
+        let grounds = GameObject.findGameObjectsWithTag("Ground")
+        let projectilePosition = TransformHelpers.getWorldPosition(this.transform)
+
+        for (const ground of grounds) {
+            if (Collisions.isCollisionPointPolygon(projectilePosition, ground)) {
+                this.gameObject.destroy()
+                return true
+            }
+        }
+
+        return false
+    }
 
     checkTargets() {
         let targets = GameObject.findGameObjectsWithTag(this.targetTag)
@@ -65,15 +80,38 @@ class ProjectileController extends Component {
         }
     }
 
+
+
     hitTarget(target) {
         let health = target.getComponent(Health)
 
+        //i-frames
+        if (target.tags.includes("Player")) {
+            if (Time.time < health.invincibleUntil) {
+                this.gameObject.destroy()
+                return
+            }
+
+            health.invincibleUntil = Time.time + 1
+        }
         if (health) {
             health.health -= this.damage
 
             if (this.pointsOnHit > 0) this.updatePoints(this.pointsOnHit)
-            if (health.health <= 0) target.destroy()
+            //reset level
+            if (health.health <= 0) {
+                if (target.tags.includes("Player")) {
+                    Globals.points = 0
+                    //remember current level before loading death screen
+                    DeathScene.restartLevel = SceneManager.currentScene.constructor
+                    SceneManager.loadScene(DeathScene)
+                }
+                else {
+                    target.destroy()
+                }
+            }
         }
+
 
         this.gameObject.destroy()
     }

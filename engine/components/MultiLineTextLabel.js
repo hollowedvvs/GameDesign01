@@ -6,7 +6,7 @@ class MultiLineTextLabel extends Component {
     text = "[BLANK]"
 
     //font used when drawing multiple lines
-    font = "10px Arial"
+    font = "10px PressStart"
 
     //maximum width before text wraps to another line
     maxWidth = 100

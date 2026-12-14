@@ -1,4 +1,5 @@
 <html>
+
 <head>
     <title>Space Shooter</title>
 
@@ -8,7 +9,8 @@
             padding: 0;
         }
 
-        html, body {
+        html,
+        body {
             width: 100%;
             height: 100%;
             overflow: hidden;
@@ -18,6 +20,11 @@
             display: block;
             border: none;
         }
+
+        @font-face {
+            font-family: "PressStart";
+            src: url("../PressStart2P-Regular.ttf") format("truetype");
+        }
     </style>
 </head>
 
@@ -26,7 +33,7 @@
 
     <!-- professor engine -->
     <script src="../engine/Vector2.js"></script>
-    <script src="../engine/Input.js"></script>
+    <script src="../engine/input.js"></script>
     <script src="../engine/Component.js"></script>
     <script src="../engine/Time.js"></script>
     <script src="../engine/Collisions.js"></script>
@@ -63,6 +70,7 @@
     <script src="components/Momentum.js"></script>
     <script src="components/Collider.js"></script>
     <script src="components/PolygonHitbox.js"></script>
+    <script src="components/healthUIController.js"></script>
 
     <!-- physics parent -->
     <script src="engine/PhysicsGameObject.js"></script>
@@ -115,10 +123,15 @@
     <script src="world/GroundGameObject.js"></script>
     <script src="world/LevelControllerGameObject.js"></script>
     <script src="world/Assets.js"></script>
+    <script src="world/TutorialTextGameObject.js"></script>
+    <script src="world/ExitDoorGameObject.js"></script>
+    <script src="world/ScreenTextGameObject.js"></script>
 
     <!-- ui -->
     <script src="ui/PointsGameObject.js"></script>
     <script src="ui/UI_Buttons/UIButton.js"></script>
+    <script src="ui/healthUIGameObject.js"></script>
+    <script src="ui/LevelIndicatorGameObject.js"></script>
 
     <!-- level parent -->
     <script src="GenericLevel.js"></script>
@@ -126,13 +139,18 @@
     <!-- levels -->
     <script src="Level01.js"></script>
     <script src="Level02.js"></script>
+    <script src="TutorialLevel.js"></script>
+    <script src="EndScene.js"></script>
+    <script src="StartScene.js"></script>
+    <script src="DeathScene.js"></script>
 
     <!-- settings -->
     <script src="Settings.js"></script>
 
     <!-- start game -->
     <script>
-        GameEngine.start(Level01, Settings)
+        GameEngine.start(StartScene, Settings)
     </script>
 </body>
+
 </html>

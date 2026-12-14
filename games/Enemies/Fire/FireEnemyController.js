@@ -1,5 +1,7 @@
 class FireEnemyController extends BaseEnemyController {
     patrolDirection = 1
+    previousX = 0
+    stuckTimer = 0
     attackState = "idle"
     attackTimer = 0
     timeSinceLastFire = 0
@@ -7,6 +9,7 @@ class FireEnemyController extends BaseEnemyController {
 
     start() {
         this.homeX = this.transform.position.x
+        this.previousX = this.transform.position.x
     }
 
     update() {
@@ -81,6 +84,22 @@ class FireEnemyController extends BaseEnemyController {
                     if (this.transform.position.x >= this.homeX + settings.patrolDistance) this.patrolDirection = -1
                     else if (this.transform.position.x <= this.homeX - settings.patrolDistance) this.patrolDirection = 1
 
+
+                    //check if enemy is stuck against a wall
+                    if (Math.abs(this.transform.position.x - this.previousX) < 0.01) {
+                        this.stuckTimer += Time.deltaTime
+                    }
+                    else {
+                        this.stuckTimer = 0
+                    }
+
+                    //reverse direction after being stuck for 0.2 seconds
+                    if (this.stuckTimer >= 0.2) {
+                        this.patrolDirection *= -1
+                        this.stuckTimer = 0
+                    }
+
+                    this.previousX = this.transform.position.x
                     moveDirection = this.patrolDirection
                     this.gameObject.flipX = moveDirection < 0
                 }

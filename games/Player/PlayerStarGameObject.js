@@ -1,5 +1,5 @@
 class PlayerStarGameObject extends GameObject {
-    currentPower = "pea"
+    currentPower = "none"
 
     //colors for each power
     powerColors = {

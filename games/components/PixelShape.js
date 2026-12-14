@@ -58,6 +58,15 @@ class PixelShape extends Component {
 
     draw(ctx) {
         ctx.save()
+        if (this.gameObject.tags.includes("PlayerChild")) {
+            let player = GameObject.find("Player")
+            let health = player?.getComponent(Health)
+
+            if (health && Time.time < health.invincibleUntil) {
+                ctx.globalAlpha = Math.floor(Time.time * 5) % 2 === 0 ? 0.3 : 1
+                //rounds time to tenths of a second, even numbers when checked for remainders are 100%, odds are 30%.
+            }
+        }
         ctx.scale(this.gameObject.flipX ? -this.scale : this.scale, this.scale)
 
         ctx.fillStyle = this.fillStyle

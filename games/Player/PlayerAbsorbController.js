@@ -79,7 +79,7 @@ class PlayerAbsorbController extends Component {
 
         //allow static enemies to move through collisions
         let collider = enemy.getComponent(GameCollider)
-        if (collider && collider.isStatic) collider.isTrigger = true
+        if (collider) collider.isTrigger = true
     }
 
     findAbsorbTarget() {
@@ -109,7 +109,7 @@ class PlayerAbsorbController extends Component {
         if (stars.length == 0) return this.gameObject.getCenterPosition()
 
         let starPosition = TransformHelpers.getWorldPosition(stars[0].transform)
-        return starPosition.plus(new Vector2(10,-30))
+        return starPosition.plus(new Vector2(10, -30))
     }
 
     targetInsidePlayer(enemy) {
@@ -190,7 +190,7 @@ class PlayerAbsorbController extends Component {
 
             //restore static collision
             let collider = this.absorbTarget.getComponent(GameCollider)
-            if (collider && collider.isStatic) collider.isTrigger = false
+            if (collider) collider.isTrigger = false
         }
 
         this.absorbTarget = null
@@ -208,6 +208,12 @@ class PlayerAbsorbController extends Component {
 
         //transfer enemy power
         powerController.setPower(this.absorbTarget.absorbPower)
+
+        //restore player health after absorbing an enemy
+        let health = this.gameObject.getComponent(Health)
+        if (health.health < 4) {
+            health.health = 4
+        }
         this.absorbTarget.destroy()
 
         this.absorbTarget = null

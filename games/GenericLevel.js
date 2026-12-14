@@ -1,4 +1,4 @@
-
+//global stuffs
 class GenericLevel extends Scene {
     //custom level physics
     //levels can override these for things like ice or underwater movement
@@ -20,8 +20,11 @@ class GenericLevel extends Scene {
         starGameObject.transform.setParent(playerGameObject.transform)
 
         //points ui
-        this.instantiate(new PointsGameObject(), new Vector2(20, 30))
+        this.instantiate(new PointsGameObject())
+        this.instantiate(new healthGameObject())
 
+        //level indicator
+        this.instantiate(new LevelIndicatorGameObject(this.constructor.name))
         const uiButton = this.instantiate(new UIButton())
         uiButton.transform.anchorMin = new Vector2(.5, .5)
         uiButton.transform.anchorMax = new Vector2(.5, .5)
